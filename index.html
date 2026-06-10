@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Elman & Susi</title>
+  <meta name="description" content="Website cerita Elman & Susi — galeri, momen, dan animasi." />
+
+  <style>
+    :root{
+      --bg1:#0b1020;
+      --bg2:#1a0f2e;
+      --card: rgba(255,255,255,.08);
+      --card2: rgba(255,255,255,.12);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.70);
+      --accent:#ff4d8d;
+      --accent2:#7c5cff;
+      --ring: rgba(255,77,141,.35);
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 800px at 10% 10%, rgba(124,92,255,.25), transparent 60%),
+        radial-gradient(900px 650px at 90% 20%, rgba(255,77,141,.20), transparent 55%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    /* floating particles background */
+    .grain{
+      pointer-events:none;
+      position:fixed; inset:0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+      mix-blend-mode:overlay;
+      opacity:.25;
+    }
+
+    .wrap{max-width:1000px; margin:0 auto; padding:28px 18px 90px}
+    header{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(to bottom, rgba(10,10,18,.75), rgba(10,10,18,.15));
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      max-width:1000px; margin:0 auto; padding:14px 18px;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800;
+      letter-spacing:.3px;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 6px rgba(255,77,141,.12);
+    }
+    .nav a{
+      color:var(--muted); text-decoration:none; font-weight:600; font-size:14px;
+      padding:8px 10px; border-radius:10px;
+      transition: .2s ease;
+    }
+    .nav a:hover{color:var(--text); background: rgba(255,255,255,.06)}
+
+    .hero{
+      padding:42px 0 10px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    @media (max-width:860px){
+      .hero{grid-template-columns:1fr; padding-top:26px}
+    }
+
+    .card{
+      background: linear-gradient(180deg, var(--card), rgba(255,255,255,.05));
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    .heroText{padding:22px 22px 18px}
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:7px 12px;
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 999px;
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      font-weight:700;
+      font-size: 13px;
+    }
+    .pulse{
+      width:8px; height:8px; border-radius:999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(255,77,141,.55);
+      animation: pulse 1.4s infinite;
+    }
+    @keyframes pulse{
+      0%{box-shadow: 0 0 0 0 rgba(255,77,141,.55)}
+      70%{box-shadow: 0 0 0 12px rgba(255,77,141,0)}
+      100%{box-shadow: 0 0 0 0 rgba(255,77,141,0)}
+    }
+
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(28px, 4.2vw, 44px);
+      line-height: 1.08;
+      letter-spacing: -0.6px;
+    }
+    .sub{
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height: 1.6;
+      margin:0 0 16px;
+    }
+
+    .row{
+      display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;
+    }
+    .btn{
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-weight: 800;
+      cursor:pointer;
+      transition: .2s ease;
+      display:inline-flex; align-items:center; gap:10px;
+      user-select:none;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.10)}
+    .btn.primary{
+      border: 1px solid rgba(255,77,141,.35);
+      background: linear-gradient(135deg, rgba(255,77,141,.22), rgba(124,92,255,.18));
+      box-shadow: 0 0 0 6px rgba(255,77,141,.10);
+    }
+
+    .heroMedia{
+      position:relative;
+      min-height: 320px;
+    }
+    .heroMedia img{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+      display:block;
+      filter: contrast(1.05) saturate(1.05);
+    }
+    .overlay{
+      position:absolute; inset:0;
+      background:
+        radial-gradient(500px 240px at 20% 20%, rgba(255,77,141,.25), transparent 55%),
+        radial-gradient(500px 300px at 80% 10%, rgba(124,92,255,.25), transparent 60%),
+        linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0));
+    }
+    .badge{
+      position:absolute;
+      left:14px; bottom:14px;
+      padding:10px 12px;
+      border-radius: 16px;
+      background: rgba(10,10,18,.55);
+      border:1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(10px);
+    }
+    .badge b{display:block; font-size:14px}
+    .badge span{color:var(--muted); font-size:13px}
+
+    section{margin-top:16px}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+    }
+    .col-6{grid-column: span 6}
+    .col-12{grid-column: span 12}
+    @media (max-width:860px){
+      .col-6{grid-column: span 12}
+    }
+
+    .pad{padding:18px}
+    h2{margin:0 0 10px; font-size:20px}
+    .p{margin:0; color:var(--muted); line-height:1.65; font-size:15px}
+
+    .stats{
+      display:flex; gap:12px; flex-wrap:wrap;
+      margin-top:12px;
+    }
+    .stat{
+      flex: 1 1 160px;
+      padding:12px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+    }
+    .stat .n{font-weight:900; font-size:20px}
+    .stat .l{color:var(--muted); font-weight:700; font-size:13px; margin-top:4px}
+
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:12px;
+    }
+    .shot{
+      grid-column: span 6;
+      border-radius: 18px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      position:relative;
+      transform: translateZ(0);
+    }
+    .shot img{
+      width:100%;
+      height:260px;
+      object-fit:cover;
+      display:block;
+      transition: transform .5s ease;
+    }
+    .shot:hover img{transform: scale(1.04)}
+    .cap{
+      position:absolute; left:12px; bottom:12px;
+      padding:8px 10px;
+      border-radius: 14px;
+      background: rgba(0,0,0,.45);
+      border:1px solid rgba(255,255,255,.12);
+      color: rgba(255,255,255,.92);
+      font-weight:800; font-size:13px;
+      backdrop-filter: blur(8px);
+    }
+    @media (max-width:860px){
+      .shot{grid-column: span 12}
+      .shot img{height:240px}
+    }
+
+    footer{
+      margin-top:22px;
+      color: rgba(255,255,255,.55);
+      text-align:center;
+      font-size:13px;
+    }
+
+    /* reveal on scroll */
+    .reveal{
+      opacity:0; transform: translateY(12px);
+      transition: .6s ease;
+    }
+    .reveal.show{opacity:1; transform: translateY(0)}
+
+    /* floating hearts */
+    .heart{
+      position: fixed;
+      left: 0; top: 0;
+      width: 14px; height: 14px;
+      transform: translate(-50%,-50%) rotate(45deg);
+      background: var(--accent);
+      pointer-events:none;
+      opacity: .9;
+      filter: drop-shadow(0 10px 18px rgba(255,77,141,.22));
+      animation: floatUp linear forwards;
+    }
+    .heart:before, .heart:after{
+      content:"";
+      position:absolute;
+      width: 14px; height: 14px;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .heart:before{left:-7px; top:0}
+    .heart:after{left:0; top:-7px}
+    @keyframes floatUp{
+      0%{transform: translate(-50%,-50%) rotate(45deg) scale(.9); opacity:.0}
+      10%{opacity:.9}
+      100%{transform: translate(calc(-50% + var(--dx)), calc(-50% - var(--dy))) rotate(45deg) scale(1.15); opacity:0}
+    }
+
+    /* modal */
+    dialog{
+      width:min(680px, calc(100% - 28px));
+      border:none;
+      border-radius: 18px;
+      background: rgba(15,15,25,.92);
+      color: var(--text);
+      box-shadow: var(--shadow);
+      padding:0;
+    }
+    dialog::backdrop{
+      background: rgba(0,0,0,.65);
+      backdrop-filter: blur(6px);
+    }
+    .modalHead{
+      padding:16px 16px 10px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+    .modalBody{padding:16px}
+    .x{
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      border-radius: 12px;
+      padding:8px 10px;
+      font-weight:900;
+      cursor:pointer;
+    }
+    .note{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      border-radius: 16px;
+      padding:12px;
+      color: var(--muted);
+      line-height:1.65;
+      font-size:15px;
+    }
+    .small{font-size:12.5px; color: rgba(255,255,255,.55); margin-top:10px}
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+
+  <header>
+    <nav class="nav">
+      <div class="brand"><span class="dot"></span> Elman & Susi</div>
+      <div>
+        <a href="#cerita">Cerita</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#momen">Momen</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="card heroText reveal">
+        <div class="kicker"><span class="pulse"></span> halaman kecil tentang kita</div>
+        <h1>Elman <span style="color:var(--accent)">♥</span> Susi</h1>
+        <p class="sub">
+          Ini website sederhana bertema “pacaran” yang manis dan sopan: galeri foto, momen, dan animasi hati.
+          Kamu bisa ubah teksnya sesuai cerita kalian.
+        </p>
+
+        <div class="row">
+          <button class="btn primary" id="btnHearts">Klik biar banyak hati</button>
+          <button class="btn" id="btnLetter">Buka surat</button>
+        </div>
+
+        <div class="stats" id="momen">
+          <div class="stat">
+            <div class="n" id="days">—</div>
+            <div class="l">hari bareng (sejak tanggal jadian)</div>
+          </div>
+          <div class="stat">
+            <div class="n" id="hours">—</div>
+            <div class="l">jam kebersamaan</div>
+          </div>
+          <div class="stat">
+            <div class="n" id="minutes">—</div>
+            <div class="l">menit cerita</div>
+          </div>
+        </div>
+
+        <p class="small">
+          Atur tanggal jadian di kode: cari <b>ANNIVERSARY</b>.
+        </p>
+      </div>
+
+      <div class="card heroMedia reveal">
+        <!-- Pakai salah satu foto kamu sebagai cover -->
+        <img src="assets/foto1.jpg" alt="Foto Elman dan Susi" />
+        <div class="overlay"></div>
+        <div class="badge">
+          <b>Elman & Susi</b>
+          <span>“Senyum kecil, cerita besar.”</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="cerita" class="grid">
+      <div class="card pad col-6 reveal">
+        <h2>Cerita Kita</h2>
+        <p class="p">
+          Tulis versi kamu di sini. Contoh:
+          “Kenal dari sekolah, mulai dekat karena sering ngobrol. Pelan-pelan jadi saling dukung,
+          saling jaga, dan saling semangatin.”
+        </p>
+      </div>
+
+      <div class="card pad col-6 reveal">
+        <h2>Janji Kecil</h2>
+        <p class="p">
+          • Saling jujur<br/>
+          • Saling support<br/>
+          • Jangan gampang menyerah<br/>
+          • Tetap sopan & saling menghargai
+        </p>
+      </div>
+    </section>
+
+    <section id="galeri" class="card pad reveal">
+      <h2>Galeri Foto</h2>
+      <p class="p" style="margin-bottom:12px">Ganti foto dengan file di folder <b>assets/</b>.</p>
+
+      <div class="gallery">
+        <div class="shot">
+          <img src="assets/foto2.jpg" alt="Galeri 1" />
+          <div class="cap">Momen 01</div>
+        </div>
+        <div class="shot">
+          <img src="assets/foto3.jpg" alt="Galeri 2" />
+          <div class="cap">Momen 02</div>
+        </div>
+        <div class="shot">
+          <img src="assets/foto4.jpg" alt="Galeri 3" />
+          <div class="cap">Momen 03</div>
+        </div>
+        <div class="shot">
+          <img src="assets/foto1.jpg" alt="Galeri 4" />
+          <div class="cap">Momen 04</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="reveal">
+      Dibuat untuk Elman & Susi • Bisa dipublish gratis via GitHub Pages / Netlify
+    </footer>
+  </main>
+
+  <dialog id="letter">
+    <div class="modalHead">
+      <div style="font-weight:900">Surat kecil</div>
+      <button class="x" id="closeLetter">Tutup</button>
+    </div>
+    <div class="modalBody">
+      <div class="note">
+        Hai Elman & Susi,<br/><br/>
+        Semoga hubungan kalian selalu saling menghargai, saling dukung,
+        dan tetap fokus jadi versi terbaik masing-masing.<br/><br/>
+        <b>Tip:</b> kalau mau, tulis pesan pribadi kalian di bagian ini.
+      </div>
+      <div class="small">Catatan: jangan cantumkan alamat/nomor/kelas kalau web-nya publik.</div>
+    </div>
+  </dialog>
+
+  <script>
+    // ====== SET TANGGAL JADIAN DI SINI ======
+    // Format: "YYYY-MM-DDTHH:MM:SS"
+    const ANNIVERSARY = "2026-01-01T00:00:00"; // <-- ubah sesuai tanggal jadian kalian
+
+    // Counter
+    function updateCounter(){
+      const start = new Date(ANNIVERSARY).getTime();
+      const now = Date.now();
+      const diff = Math.max(0, now - start);
+
+      const minutes = Math.floor(diff / 60000);
+      const hours = Math.floor(diff / 3600000);
+      const days = Math.floor(diff / 86400000);
+
+      document.getElementById("days").textContent = days.toLocaleString("id-ID");
+      document.getElementById("hours").textContent = hours.toLocaleString("id-ID");
+      document.getElementById("minutes").textContent = minutes.toLocaleString("id-ID");
+    }
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    // Reveal on scroll
+    const els = document.querySelectorAll(".reveal");
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting) e.target.classList.add("show");
+      });
+    }, {threshold:.12});
+    els.forEach(el=>io.observe(el));
+
+    // Floating hearts generator
+    function spawnHeart(x, y, burst=false){
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.style.left = x + "px";
+      h.style.top  = y + "px";
+
+      const dx = (Math.random()*2-1) * (burst ? 220 : 120);
+      const dy = (Math.random()*0.6 + 0.7) * (burst ? 560 : 420);
+      h.style.setProperty("--dx", dx.toFixed(1) + "px");
+      h.style.setProperty("--dy", dy.toFixed(1) + "px");
+
+      const size = (Math.random() * 10 + (burst ? 12 : 10));
+      h.style.width = size + "px";
+      h.style.height = size + "px";
+      h.style.animationDuration = (Math.random()*0.8 + (burst ? 1.6 : 1.3)) + "s";
+
+      // random color blend
+      const colors = ["#ff4d8d","#ff5fb3","#a86bff","#7c5cff","#ff3b6e"];
+      h.style.background = colors[Math.floor(Math.random()*colors.length)];
+
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(), 2400);
+    }
+
+    // Click anywhere to spawn a heart
+    window.addEventListener("pointerdown", (e)=>{
+      // avoid spam on dialog buttons
+      if (e.target.closest("button")) return;
+      spawnHeart(e.clientX, e.clientY, false);
+    });
+
+    // Button burst hearts
+    document.getElementById("btnHearts").addEventListener("click", (e)=>{
+      const r = e.target.getBoundingClientRect();
+      const cx = r.left + r.width/2;
+      const cy = r.top + r.height/2;
+      for(let i=0;i<18;i++){
+        setTimeout(()=>spawnHeart(cx, cy, true), i*35);
+      }
+    });
+
+    // Letter modal
+    const dlg = document.getElementById("letter");
+    document.getElementById("btnLetter").addEventListener("click", ()=> dlg.showModal());
+    document.getElementById("closeLetter").addEventListener("click", ()=> dlg.close());
+  </script>
+</body>
+</html>
